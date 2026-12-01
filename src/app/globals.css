@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+:root {
+  /* Fondo blanco + verdes oscuros elegantes */
+  --background: #ffffff;
+  --foreground: #12241c;
+  --card: #ffffff;
+  --card-foreground: #12241c;
+  --popover: #ffffff;
+  --popover-foreground: #12241c;
+  --primary: #1b4332;
+  --primary-foreground: #ffffff;
+  --secondary: #e7efe9;
+  --secondary-foreground: #1b4332;
+  --muted: #f3f7f4;
+  --muted-foreground: #5a6b61;
+  --accent: #d8e6dc;
+  --accent-foreground: #1b4332;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --success: #2d6a4f;
+  --success-foreground: #ffffff;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --border: #d5e0d8;
+  --input: #d5e0d8;
+  --ring: #1b4332;
+  --radius: 0.75rem;
+  --surface: #ffffff;
+  --surface-2: #f3f7f4;
+}
+
+.dark {
+  --background: #0c1612;
+  --foreground: #eef5f0;
+  --card: #13201a;
+  --card-foreground: #eef5f0;
+  --popover: #13201a;
+  --popover-foreground: #eef5f0;
+  --primary: #95d5b2;
+  --primary-foreground: #0c1612;
+  --secondary: #1c2e25;
+  --secondary-foreground: #eef5f0;
+  --muted: #1c2e25;
+  --muted-foreground: #9bb5a6;
+  --accent: #24382e;
+  --accent-foreground: #eef5f0;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --success: #52b788;
+  --success-foreground: #0c1612;
+  --warning: #d97706;
+  --warning-foreground: #0c1612;
+  --border: #2a3f35;
+  --input: #2a3f35;
+  --ring: #95d5b2;
+  --surface: #13201a;
+  --surface-2: #1c2e25;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Enter/exit animations (shadcn-compatible, no extra package) */
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(
+        var(--tw-enter-translate-x, 0),
+        var(--tw-enter-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1)
+      )
+      rotate(var(--tw-enter-rotate, 0));
+  }
+}
+
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(
+        var(--tw-exit-translate-x, 0),
+        var(--tw-exit-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1)
+      )
+      rotate(var(--tw-exit-rotate, 0));
+  }
+}
+
+@utility animate-in {
+  animation-name: enter;
+  animation-duration: 150ms;
+  --tw-enter-opacity: initial;
+  --tw-enter-scale: initial;
+  --tw-enter-rotate: initial;
+  --tw-enter-translate-x: initial;
+  --tw-enter-translate-y: initial;
+}
+
+@utility animate-out {
+  animation-name: exit;
+  animation-duration: 150ms;
+  --tw-exit-opacity: initial;
+  --tw-exit-scale: initial;
+  --tw-exit-rotate: initial;
+  --tw-exit-translate-x: initial;
+  --tw-exit-translate-y: initial;
+}
+
+@utility fade-in-0 {
+  --tw-enter-opacity: 0;
+}
+
+@utility fade-out-0 {
+  --tw-exit-opacity: 0;
+}
+
+@utility zoom-in-95 {
+  --tw-enter-scale: 0.95;
+}
+
+@utility zoom-out-95 {
+  --tw-exit-scale: 0.95;
+}
+
+@utility slide-in-from-top-2 {
+  --tw-enter-translate-y: -0.5rem;
+}
+
+@utility slide-in-from-bottom-2 {
+  --tw-enter-translate-y: 0.5rem;
+}
+
+@utility slide-in-from-left-2 {
+  --tw-enter-translate-x: -0.5rem;
+}
+
+@utility slide-in-from-right-2 {
+  --tw-enter-translate-x: 0.5rem;
+}
+
+@keyframes nav-progress {
+  0% {
+    transform: scaleX(0.02);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(0.7);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.nav-progress-bar {
+  transform-origin: left center;
+  animation: nav-progress 520ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .animate-out {
+    animation: none !important;
+  }
+
+  .nav-progress-bar {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Safe area insets (PWA / notched devices) */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+
+.pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
+
+.p-safe {
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-only {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.motion-reduce\:transition-none {
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: none;
+  }
+}
+
+.motion-reduce\:animate-none {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
