@@ -204,6 +204,27 @@
   }
 }
 
+@keyframes splash-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.splash-bar {
+  animation: splash-slide 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-bar {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
+}
+
 .nav-progress-bar {
   transform-origin: left center;
   animation: nav-progress 520ms ease-out forwards;
@@ -219,6 +240,18 @@
     animation: none;
     opacity: 0;
   }
+}
+
+/* Barra inferior flotante: separada del borde y por encima del indicador de inicio */
+.floating-nav {
+  bottom: calc(env(safe-area-inset-bottom, 0px) * 0.6 + 0.75rem);
+}
+
+/* Evita el zoom por doble toque y mejora la respuesta táctil en toda la app */
+html {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* Safe area insets (PWA / notched devices) */

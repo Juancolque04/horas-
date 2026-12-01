@@ -7,7 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     name: APP_NAME,
     short_name: APP_NAME,
     description: APP_DESCRIPTION,
-    start_url: "/inicio",
+    // ?source=pwa: el service worker muestra la pantalla de carga al instante.
+    start_url: "/inicio?source=pwa",
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
@@ -15,6 +16,24 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#1B4332",
     lang: "es-AR",
     icons: [
+      {
+        src: "/icons/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icons/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icons/icon-512-maskable.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
       {
         src: "/icons/icon-192.svg",
         sizes: "192x192",

@@ -15,6 +15,23 @@ const longDateFormatter = new Intl.DateTimeFormat("es-AR", {
   year: "numeric",
 });
 
+const shortDateFormatter = new Intl.DateTimeFormat("es-AR", {
+  timeZone: APP_TIMEZONE,
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+});
+
+const weekdayShortFormatter = new Intl.DateTimeFormat("es-AR", {
+  timeZone: APP_TIMEZONE,
+  weekday: "short",
+});
+
+const monthShortFormatter = new Intl.DateTimeFormat("es-AR", {
+  timeZone: APP_TIMEZONE,
+  month: "short",
+});
+
 const timeFormatter = new Intl.DateTimeFormat("es-AR", {
   timeZone: APP_TIMEZONE,
   hour: "2-digit",
@@ -52,6 +69,24 @@ export function formatDateDisplay(date: string | Date): string {
 export function formatLongDateDisplay(date: string | Date): string {
   const d = typeof date === "string" ? parseLocalDate(date) : date;
   return longDateFormatter.format(d);
+}
+
+/** Ej.: "mar, 1 dic" */
+export function formatShortDateDisplay(date: string | Date): string {
+  const d = typeof date === "string" ? parseLocalDate(date) : date;
+  return shortDateFormatter.format(d).replace(/\./g, "");
+}
+
+/** Ej.: "mar" */
+export function formatWeekdayShort(date: string | Date): string {
+  const d = typeof date === "string" ? parseLocalDate(date) : date;
+  return weekdayShortFormatter.format(d).replace(/\./g, "");
+}
+
+/** Ej.: "dic" */
+export function formatMonthShort(date: string | Date): string {
+  const d = typeof date === "string" ? parseLocalDate(date) : date;
+  return monthShortFormatter.format(d).replace(/\./g, "");
 }
 
 export function formatTimeDisplay(date: Date | string): string {

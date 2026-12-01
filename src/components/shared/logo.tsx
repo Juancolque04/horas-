@@ -4,13 +4,14 @@ import { APP_NAME } from "@/config/app";
 type LogoProps = {
   className?: string;
   showWordmark?: boolean;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
 };
 
 const sizeMap = {
   sm: { icon: 28, text: "text-lg" },
   md: { icon: 36, text: "text-2xl" },
   lg: { icon: 48, text: "text-3xl" },
+  xl: { icon: 72, text: "text-4xl" },
 } as const;
 
 export function Logo({

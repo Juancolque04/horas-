@@ -7,8 +7,11 @@ export default async function ProtectedLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { profile } = await requireOnboardingDone();
-  const currentRateCents = await getCurrentRateCents();
+  // En paralelo: evita una ida y vuelta extra a Supabase en cada arranque.
+  const [{ profile }, currentRateCents] = await Promise.all([
+    requireOnboardingDone(),
+    getCurrentRateCents(),
+  ]);
 
   return (
     <AppShell

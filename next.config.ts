@@ -1,12 +1,17 @@
 import type { NextConfig } from "next";
 import withSerwistInit from "@serwist/next";
 
+// Revisión por build: fuerza a actualizar el HTML precacheado en cada deploy.
+const precacheRevision =
+  process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.npm_package_version ?? "dev";
+
 const withSerwist = withSerwistInit({
   swSrc: "src/app/sw.ts",
   swDest: "public/sw.js",
   disable: process.env.NODE_ENV === "development",
   additionalPrecacheEntries: [
-    { url: "/~offline", revision: "horas-plus-offline-v1" },
+    { url: "/~offline", revision: `offline-${precacheRevision}` },
+    { url: "/launch.html", revision: `launch-${precacheRevision}` },
   ],
 });
 

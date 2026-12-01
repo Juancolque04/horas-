@@ -3,7 +3,6 @@ import {
   getOvertimeSummary,
   listOvertimeEntries,
 } from "@/features/overtime/queries";
-import { getCurrentRateCents } from "@/features/rates/queries";
 import { overtimeFiltersSchema } from "@/lib/validations/overtime";
 import { HorasClient } from "./horas-client";
 
@@ -32,10 +31,7 @@ export default async function HorasPage({
     : overtimeFiltersSchema.parse({});
 
   const list = await listOvertimeEntries(filters);
-  const [summary, currentRateCents] = await Promise.all([
-    getOvertimeSummary(list.from, list.to),
-    getCurrentRateCents(),
-  ]);
+  const summary = await getOvertimeSummary(list.from, list.to);
 
   return (
     <HorasClient
@@ -54,8 +50,6 @@ export default async function HorasPage({
         order: filters.order,
         pageSize: filters.pageSize,
       }}
-      openWizard={raw.nuevo === "1"}
-      currentRateCents={currentRateCents}
     />
   );
 }

@@ -1,6 +1,5 @@
-"use client";
+﻿"use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { BarChart3, CirclePlus, Clock3, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,7 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Greeting } from "@/features/dashboard/components/greeting";
-import { OvertimeWizard } from "@/features/overtime/components/overtime-wizard";
+import { useRegisterOvertime } from "@/features/overtime/components/register-overtime-provider";
 import { formatCurrencyARS } from "@/lib/money";
 import { formatDateDisplay, formatDuration, formatTimeDisplay } from "@/lib/dates";
 import type { OvertimeListItem } from "@/features/overtime/queries";
@@ -37,14 +36,14 @@ export function InicioClient({
   recent: OvertimeListItem[];
   currentRateCents: number | null;
 }) {
-  const [open, setOpen] = useState(false);
+  const { openRegister } = useRegisterOvertime();
   const empty = recent.length === 0 && summary.count === 0;
 
   return (
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-4">
         <Greeting fullName={fullName} />
-        <Button onClick={() => setOpen(true)} className="shrink-0">
+        <Button onClick={openRegister} className="shrink-0">
           <CirclePlus className="size-4" />
           Registrar
         </Button>
@@ -60,7 +59,7 @@ export function InicioClient({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button onClick={() => setOpen(true)}>
+            <Button onClick={openRegister}>
               <CirclePlus className="size-4" />
               Registrar horas
             </Button>
@@ -133,11 +132,6 @@ export function InicioClient({
         </>
       )}
 
-      <OvertimeWizard
-        open={open}
-        onOpenChange={setOpen}
-        currentRateCents={currentRateCents}
-      />
     </div>
   );
 }

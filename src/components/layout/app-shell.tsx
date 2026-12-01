@@ -1,11 +1,14 @@
 "use client";
 
-import { Suspense, useState, type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { NavigationProgress } from "@/components/layout/navigation-progress";
 import { Sidebar } from "@/components/layout/sidebar";
 import { OfflineBanner } from "@/components/pwa/offline-banner";
-import { OvertimeWizard } from "@/features/overtime/components/overtime-wizard";
+import {
+  RegisterOvertimeProvider,
+  useRegisterOvertime,
+} from "@/features/overtime/components/register-overtime-provider";
 import type { UserRole } from "@/lib/supabase/types";
 
 export type AppShellProfile = {
@@ -23,9 +26,24 @@ export function AppShell({
   profile: AppShellProfile;
   currentRateCents?: number | null;
 }) {
-  const [wizardOpen, setWizardOpen] = useState(false);
+  return (
+    <RegisterOvertimeProvider
+      currentRateCents={currentRateCents}
+      draftScope={profile.username}
+    >
+      <ShellLayout profile={profile}>{children}</ShellLayout>
+    </RegisterOvertimeProvider>
+  );
+}
 
-  const openWizard = () => setWizardOpen(true);
+function ShellLayout({
+  children,
+  profile,
+}: {
+  children: ReactNode;
+  profile: AppShellProfile;
+}) {
+  const { openRegister } = useRegisterOvertime();
 
   return (
     <div className="flex min-h-dvh bg-background">
@@ -36,20 +54,15 @@ export function AppShell({
         fullName={profile.fullName}
         username={profile.username}
         role={profile.role}
-        onRegister={openWizard}
+        onRegister={openRegister}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <OfflineBanner />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-[calc(env(safe-area-inset-top)+1.75rem)] md:px-8 md:pb-10 md:pt-10">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-40 pt-[calc(env(safe-area-inset-top)+1.75rem)] md:px-8 md:pb-10 md:pt-10">
           {children}
         </main>
-        <BottomNav onRegister={openWizard} />
+        <BottomNav onRegister={openRegister} />
       </div>
-      <OvertimeWizard
-        open={wizardOpen}
-        onOpenChange={setWizardOpen}
-        currentRateCents={currentRateCents}
-      />
     </div>
   );
 }

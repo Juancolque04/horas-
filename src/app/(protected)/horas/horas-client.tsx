@@ -29,7 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { OvertimeWizard } from "@/features/overtime/components/overtime-wizard";
+import { useRegisterOvertime } from "@/features/overtime/components/register-overtime-provider";
 import { deleteOvertimeEntryAction } from "@/features/overtime/actions";
 import {
   createPaymentAction,
@@ -72,8 +72,6 @@ export function HorasClient({
   to,
   summary,
   filters,
-  openWizard,
-  currentRateCents,
 }: {
   items: OvertimeListItem[];
   total: number;
@@ -83,12 +81,9 @@ export function HorasClient({
   to: string;
   summary: Summary;
   filters: Filters;
-  openWizard: boolean;
-  currentRateCents: number | null;
 }) {
   const router = useRouter();
-  const [wizardForced, setWizardForced] = useState(false);
-  const wizardOpen = openWizard || wizardForced;
+  const { openRegister } = useRegisterOvertime();
   const [pending, startTransition] = useTransition();
   const filterKey = `${from}|${to}|${filters.status}|${filters.search ?? ""}|${filters.order}`;
   const [selectionScope, setSelectionScope] = useState(filterKey);
@@ -282,10 +277,7 @@ export function HorasClient({
             )}
             Cobrar período
           </Button>
-          <Button
-            size="sm"
-            onClick={() => setWizardForced(true)}
-          >
+          <Button size="sm" onClick={openRegister}>
             <CirclePlus className="size-4" />
             Registrar
           </Button>
@@ -613,17 +605,6 @@ export function HorasClient({
           />
         </div>
       </div>
-
-      <OvertimeWizard
-        open={wizardOpen}
-        onOpenChange={(next) => {
-          setWizardForced(next);
-          if (!next && openWizard) {
-            router.replace("/horas");
-          }
-        }}
-        currentRateCents={currentRateCents}
-      />
     </div>
   );
 }
