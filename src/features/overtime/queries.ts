@@ -20,7 +20,7 @@ export type OvertimeListItem = {
   payment_date: string | null;
 };
 
-function resolveRange(filters: Partial<OvertimeFiltersInput>) {
+export function resolveRange(filters: Partial<OvertimeFiltersInput>) {
   const today = getTodayLocalDate();
   if (filters.from && filters.to) {
     return { from: filters.from, to: filters.to };

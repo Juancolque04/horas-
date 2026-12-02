@@ -89,41 +89,30 @@ export function InicioPageSkeleton() {
 
 export function HorasPageSkeleton() {
   return (
-    <div className="space-y-4" aria-busy="true" aria-live="polite">
+    <div
+      className="mx-auto w-full max-w-2xl space-y-4"
+      aria-busy="true"
+      aria-live="polite"
+    >
       <span className="sr-only">Cargando horas…</span>
-      <div className="flex items-end justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <div className="space-y-2">
-          <Skeleton className="h-7 w-36" />
-          <Skeleton className="h-3 w-44" />
+          <Skeleton className="h-7 w-32" />
+          <Skeleton className="h-3 w-40" />
         </div>
-        <Skeleton className="h-9 w-24" />
+        <Skeleton className="h-11 w-28 rounded-xl" />
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-14 w-full rounded-lg" />
-        ))}
+      <Skeleton className="h-14 w-full rounded-2xl" />
+      <Skeleton className="h-36 w-full rounded-2xl" />
+      <div className="flex gap-2">
+        <Skeleton className="h-12 flex-1 rounded-xl" />
+        <Skeleton className="size-12 rounded-xl" />
       </div>
       <Skeleton className="h-12 w-full rounded-xl" />
-      <div className="overflow-hidden rounded-xl border border-border">
-        <div className="border-b border-border px-3 py-2.5">
-          <Skeleton className="h-3 w-full" />
-        </div>
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div
-            key={i}
-            className="flex items-center gap-3 border-b border-border/70 px-3 py-2.5 last:border-b-0"
-          >
-            <Skeleton className="h-3 w-16" />
-            <Skeleton className="h-3 w-20" />
-            <Skeleton className="h-3 flex-1" />
-            <Skeleton className="h-3 w-12" />
-            <Skeleton className="h-3 w-16" />
-          </div>
+      <div className="space-y-2 pt-2">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Skeleton key={i} className="h-[68px] w-full rounded-2xl" />
         ))}
-        <div className="flex items-center justify-between border-t border-border px-3 py-3">
-          <Skeleton className="h-8 w-28" />
-          <Skeleton className="h-8 w-48" />
-        </div>
       </div>
     </div>
   );

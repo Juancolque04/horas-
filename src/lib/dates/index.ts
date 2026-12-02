@@ -71,6 +71,19 @@ export function formatLongDateDisplay(date: string | Date): string {
   return longDateFormatter.format(d);
 }
 
+const monthYearFormatter = new Intl.DateTimeFormat("es-AR", {
+  timeZone: APP_TIMEZONE,
+  month: "long",
+  year: "numeric",
+});
+
+/** Ej.: "Diciembre 2026" */
+export function formatMonthYear(date: string | Date): string {
+  const d = typeof date === "string" ? parseLocalDate(date) : date;
+  const text = monthYearFormatter.format(d).replace(" de ", " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /** Ej.: "mar, 1 dic" */
 export function formatShortDateDisplay(date: string | Date): string {
   const d = typeof date === "string" ? parseLocalDate(date) : date;

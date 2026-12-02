@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import {
   getOvertimeSummary,
   listOvertimeEntries,
+  resolveRange,
 } from "@/features/overtime/queries";
+import { getTodayLocalDate } from "@/lib/dates";
 import { overtimeFiltersSchema } from "@/lib/validations/overtime";
 import { HorasClient } from "./horas-client";
 
@@ -30,11 +32,15 @@ export default async function HorasPage({
     ? parsed.data
     : overtimeFiltersSchema.parse({});
 
-  const list = await listOvertimeEntries(filters);
-  const summary = await getOvertimeSummary(list.from, list.to);
+  const range = resolveRange(filters);
+  const [list, summary] = await Promise.all([
+    listOvertimeEntries(filters),
+    getOvertimeSummary(range.from, range.to),
+  ]);
 
   return (
     <HorasClient
+      today={getTodayLocalDate()}
       items={list.items}
       total={list.total}
       page={list.page}

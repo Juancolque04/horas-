@@ -8,6 +8,8 @@ export type VisualViewportState = {
   /** Desplazamiento superior del viewport visual (iOS al abrir el teclado). */
   top: number;
   keyboardOpen: boolean;
+  /** Espacio ocupado debajo del viewport visual (teclado virtual). */
+  bottomInset: number;
 };
 
 const SERVER_SNAPSHOT = "";
@@ -40,12 +42,19 @@ export function useVisualViewport(): VisualViewportState {
     () => SERVER_SNAPSHOT,
   );
 
-  if (!snapshot) return { height: null, top: 0, keyboardOpen: false };
+  if (!snapshot) {
+    return { height: null, top: 0, keyboardOpen: false, bottomInset: 0 };
+  }
 
   const [height, top, inner] = snapshot.split("|").map(Number) as [
     number,
     number,
     number,
   ];
-  return { height, top, keyboardOpen: inner - height > 120 };
+  return {
+    height,
+    top,
+    keyboardOpen: inner - height > 120,
+    bottomInset: Math.max(0, inner - height - top),
+  };
 }

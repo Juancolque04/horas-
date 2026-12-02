@@ -247,6 +247,71 @@
   bottom: calc(env(safe-area-inset-bottom, 0px) * 0.6 + 0.75rem);
 }
 
+/* Barra de selección (cobro) por encima de la barra inferior flotante */
+.selection-bar {
+  bottom: calc(env(safe-area-inset-bottom, 0px) * 0.6 + 7rem);
+}
+
+@media (min-width: 768px) {
+  .selection-bar {
+    bottom: 1.5rem;
+  }
+}
+
+/* Hojas inferiores (bottom sheets) */
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-pop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.sheet-content[data-state="open"] {
+  animation: sheet-in 260ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.sheet-content[data-state="closed"] {
+  animation: sheet-out 180ms ease-in forwards;
+}
+
+@media (min-width: 768px) {
+  .sheet-content[data-state="open"] {
+    animation: sheet-pop-in 180ms ease-out;
+  }
+
+  .sheet-content[data-state="closed"] {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-content[data-state] {
+    animation: none !important;
+  }
+}
+
 /* Evita el zoom por doble toque y mejora la respuesta táctil en toda la app */
 html {
   touch-action: manipulation;
